@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ky">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Финансовая грамотность для 7 класса</title>
+  <title>7-класс үчүн финансылык сабаттуулук</title>
   <style>
     :root {
       --bg: #f0f4f8;
@@ -26,8 +26,42 @@
     header {
       background: linear-gradient(135deg, #1a2b5c 0%, #2a438c 100%);
       color: #fff;
-      padding: 44px 20px;
+      padding: 20px 20px 44px;
       text-align: center;
+    }
+    .top-bar {
+      max-width: 1040px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
     header h1 {
       margin: 0 0 12px;
@@ -90,11 +124,14 @@
       height: 0;
       background: #111827;
     }
-    .video-wrapper iframe {
+    .video-wrapper video {
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
     }
     .video-info {
       padding: 18px;
@@ -132,122 +169,292 @@
 <body>
 
   <header>
-    <h1>Умные деньги: гид для 7 класса</h1>
-    <p>Короткие видеоуроки о том, как планировать карманные расходы, понимать финансовые термины и защищать свои средства</p>
+    <div class="top-bar">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="ky">KY</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+    <h1 data-i18n="heroTitle">Акылдуу акча: 7-класс үчүн колдонмо</h1>
+    <p data-i18n="heroSub">Чөнтөк акчаны туура пландаштыруу, финансылык терминдерди түшүнүү жана каражатты коргоо боюнча кыска видеосабактар</p>
     <nav>
-      <a href="#planning">Планирование и бюджет</a>
-      <a href="#terms">Термины и факты</a>
+      <a href="#planning" data-i18n="navPlan">Пландаштыруу жана бюджет</a>
+      <a href="#terms" data-i18n="navTerms">Терминдер жана фактылар</a>
     </nav>
   </header>
 
-  <h2 id="planning" class="section-title">Часть 1. Планирование расходов и личный бюджет</h2>
+  <h2 id="planning" class="section-title" data-i18n="sec1">1-бөлүм. Чыгымдарды пландаштыруу жана жеке бюджет</h2>
   <main class="container">
     
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240802" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/1.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Планирование</span>
-        <h3>1. Как превратить мечту в цель с помощью финансового плана</h3>
-        <p>Разбираем, как посчитать стоимость большой покупки и спланировать её без лишних трат.</p>
+        <span class="badge" data-i18n="b1">Пландаштыруу</span>
+        <h3 data-i18n="t1">1. Финансылык пландын жардамы менен кыялды максатка айлантуу</h3>
+        <p data-i18n="d1">Чоң сатып алуунун баасын кантип эсептөөнү жана аны ашыкча чыгымсыз пландаштырууну үйрөнөбүз.</p>
       </div>
     </article>
 
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240797" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/2.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Бюджет</span>
-        <h3>2. Как устроен семейный и личный бюджет</h3>
-        <p>Из чего складываются общие расходы семьи и как вести учёт своих карманных денег.</p>
+        <span class="badge" data-i18n="b2">Бюджет</span>
+        <h3 data-i18n="t2">2. Үй-бүлөлүк жана жеке бюджет кандай түзүлөт</h3>
+        <p data-i18n="d2">Үй-бүлөнүн жалпы чыгымдары эмнеден турарын жана чөнтөк акчаны кантип эсепке алуу керектигин карайбыз.</p>
       </div>
     </article>
 
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240766" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/3.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Привычки</span>
-        <h3>3. Что такое «эффект латте» и куда исчезают мелочи</h3>
-        <p>Почему ежедневные мелкие покупки (снеки, напитки, подписки) незаметно съедают весь бюджет.</p>
+        <span class="badge" data-i18n="b3">Адаттар</span>
+        <h3 data-i18n="t3">3. «Латте эффекти» деген эмне жана майда акча кайда кетет</h3>
+        <p data-i18n="d3">Күнүмдүк майда сатып алуулар (таттуулар, суусундуктар, жазылуулар) бюджетти кантип байкатпай азайтарын түшүнөбүз.</p>
       </div>
     </article>
 
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240745" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/4.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Осознанность</span>
-        <h3>4. Нужное или импульсивное: как не купить лишнего</h3>
-        <p>Простые правила перед покупкой, которые помогают отличить реальную потребность от рекламы.</p>
+        <span class="badge" data-i18n="b4">Аң-сезимдүүлүк</span>
+        <h3 data-i18n="t4">4. Керектүүбү же шашылышпы: ашыкча буюм албоо эрежелери</h3>
+        <p data-i18n="d4">Чыныгы муктаждыкты жарнаманын таасиринен ажыратууга жардам берген жөнөкөй эрежелер.</p>
       </div>
     </article>
 
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240708" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/5.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Запас</span>
-        <h3>5. Зачем нужна финансовая подушка безопасности</h3>
-        <p>Почему важно откладывать часть подаренных или карманных денег на непредвиденные случаи.</p>
+        <span class="badge" data-i18n="b5">Коопсуздук кору</span>
+        <h3 data-i18n="t5">5. Финансылык коопсуздук жаздыкчасы эмне үчүн керек</h3>
+        <p data-i18n="d5">Белекке берилген же чөнтөк акчанын бир бөлүгүн күтүлбөгөн жагдайларга топтоо эмне үчүн маанилүү.</p>
       </div>
     </article>
 
   </main>
 
-  <h2 id="terms" class="section-title">Часть 2. Важные финансовые термины и факты</h2>
+  <h2 id="terms" class="section-title" data-i18n="sec2">2-бөлүм. Маанилүү финансылык терминдер жана фактылар</h2>
   <main class="container">
 
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240634" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/6.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Термин</span>
-        <h3>6. Что такое инфляция простыми словами</h3>
-        <p>Почему цены со временем растут и как меняется покупательная способность одной и той же суммы.</p>
+        <span class="badge" data-i18n="b6">Термин</span>
+        <h3 data-i18n="t6">6. Инфляция деген эмне — жөнөкөй сөз менен</h3>
+        <p data-i18n="d6">Убакыттын өтүшү менен баалар эмне үчүн өсөт жана бир эле сумманын сатып алуу жөндөмү кантип өзгөрөт.</p>
       </div>
     </article>
 
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240595" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/7.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Термин</span>
-        <h3>7. Как работают банки и откуда берутся безналичные деньги</h3>
-        <p>Базовая информация о том, как устроена банковская карта и платежи по QR-коду.</p>
+        <span class="badge" data-i18n="b7">Термин</span>
+        <h3 data-i18n="t7">7. Банктар кантип иштейт жана накталай эмес акча кайдан пайда болот</h3>
+        <p data-i18n="d7">Банк картасы жана QR-код аркылуу төлөмдөр кандай иштээри тууралуу негизги маалымат.</p>
       </div>
     </article>
 
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240572" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/8.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Термин</span>
-        <h3>8. Что такое кэшбэк и программы лояльности</h3>
-        <p>Как магазины и банки возвращают часть потраченных денег и на что обращать внимание в правилах.</p>
+        <span class="badge" data-i18n="b8">Термин</span>
+        <h3 data-i18n="t8">8. Кэшбэк жана лоялдуулук программалары деген эмне</h3>
+        <p data-i18n="d8">Дүкөндөр менен банктар коротулган акчанын бир бөлүгүн кантип кайтарып беришет жана эрежелерде эмнеге көңүл буруу керек.</p>
       </div>
     </article>
 
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240495" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/9.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Безопасность</span>
-        <h3>9. Как защитить свои данные и деньги в интернете</h3>
-        <p>Главные правила цифровой гигиены: пароли, фишинговые ссылки и безопасность при оплате в играх.</p>
+        <span class="badge" data-i18n="b9">Коопсуздук</span>
+        <h3 data-i18n="t9">9. Интернетте жеке маалыматты жана акчаны кантип коргоо керек</h3>
+        <p data-i18n="d9">Санариптик гигиенанын башкы эрежелери: сырсөздөр, фишингдик шилтемелер жана оюндарда төлөө коопсуздугу.</p>
       </div>
     </article>
 
     <article class="video-card">
-      <div class="video-wrapper"><iframe data-vid="456240457" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe></div>
+      <div class="video-wrapper">
+        <video controls preload="metadata" playsinline src="https://res.cloudinary.com/pp316sfs/video/upload/10.mp4"></video>
+      </div>
       <div class="video-info">
-        <span class="badge">Факты</span>
-        <h3>10. История денег: от ракушек до цифрового рубля</h3>
-        <p>Увлекательные факты о том, как менялись деньги и какими расчётами мы пользуемся сегодня.</p>
+        <span class="badge" data-i18n="b10">Фактылар</span>
+        <h3 data-i18n="t10">10. Акчанын тарыхы: үлүл кабыктарынан санариптик акчага чейин</h3>
+        <p data-i18n="d10">Акча кантип өзгөргөнү жана бүгүнкү күндө кандай эсептешүүлөр колдонулаары тууралуу кызыктуу фактылар.</p>
       </div>
     </article>
 
   </main>
 
-  <footer>
-    Образовательный проект по финансовой грамотности для учащихся 7 класса
+  <footer data-i18n="footerText">
+    7-класстын окуучулары үчүн финансылык сабаттуулук боюнча билим берүү долбоору
   </footer>
 
   <script>
-    document.querySelectorAll('iframe[data-vid]').forEach(function(frame) {
-      var id = frame.getAttribute('data-vid');
-      frame.src = 'https://vkvideo.ru' + id + '&hd=2';
+    const translations = {
+      ky: {
+        pageTitle: "7-класс үчүн финансылык сабаттуулук",
+        heroTitle: "Акылдуу акча: 7-класс үчүн колдонмо",
+        heroSub: "Чөнтөк акчаны туура пландаштыруу, финансылык терминдерди түшүнүү жана каражатты коргоо боюнча кыска видеосабактар",
+        navPlan: "Пландаштыруу жана бюджет",
+        navTerms: "Терминдер жана фактылар",
+        sec1: "1-бөлүм. Чыгымдарды пландаштыруу жана жеке бюджет",
+        sec2: "2-бөлүм. Маанилүү финансылык терминдер жана фактылар",
+        b1: "Пландаштыруу",
+        t1: "1. Финансылык пландын жардамы менен кыялды максатка айлантуу",
+        d1: "Чоң сатып алуунун баасын кантип эсептөөнү жана аны ашыкча чыгымсыз пландаштырууну үйрөнөбүз.",
+        b2: "Бюджет",
+        t2: "2. Үй-бүлөлүк жана жеке бюджет кандай түзүлөт",
+        d2: "Үй-бүлөнүн жалпы чыгымдары эмнеден турарын жана чөнтөк акчаны кантип эсепке алуу керектигин карайбыз.",
+        b3: "Адаттар",
+        t3: "3. «Латте эффекти» деген эмне жана майда акча кайда кетет",
+        d3: "Күнүмдүк майда сатып алуулар (таттуулар, суусундуктар, жазылуулар) бюджетти кантип байкатпай азайтарын түшүнөбүз.",
+        b4: "Аң-сезимдүүлүк",
+        t4: "4. Керектүүбү же шашылышпы: ашыкча буюм албоо эрежелери",
+        d4: "Чыныгы муктаждыкты жарнаманын таасиринен ажыратууга жардам берген жөнөкөй эрежелер.",
+        b5: "Коопсуздук кору",
+        t5: "5. Финансылык коопсуздук жаздыкчасы эмне үчүн керек",
+        d5: "Белекке берилген же чөнтөк акчанын бир бөлүгүн күтүлбөгөн жагдайларга топтоо эмне үчүн маанилүү.",
+        b6: "Термин",
+        t6: "6. Инфляция деген эмне — жөнөкөй сөз менен",
+        d6: "Убакыттын өтүшү менен баалар эмне үчүн өсөт жана бир эле сумманын сатып алуу жөндөмү кантип өзгөрөт.",
+        b7: "Термин",
+        t7: "7. Банктар кантип иштейт жана накталай эмес акча кайдан пайда болот",
+        d7: "Банк картасы жана QR-код аркылуу төлөмдөр кандай иштээри тууралуу негизги маалымат.",
+        b8: "Термин",
+        t8: "8. Кэшбэк жана лоялдуулук программалары деген эмне",
+        d8: "Дүкөндөр менен банктар коротулган акчанын бир бөлүгүн кантип кайтарып беришет жана эрежелерде эмнеге көңүл буруу керек.",
+        b9: "Коопсуздук",
+        t9: "9. Интернетте жеке маалыматты жана акчаны кантип коргоо керек",
+        d9: "Санариптик гигиенанын башкы эрежелери: сырсөздөр, фишингдик шилтемелер жана оюндарда төлөө коопсуздугу.",
+        b10: "Фактылар",
+        t10: "10. Акчанын тарыхы: үлүл кабыктарынан санариптик акчага чейин",
+        d10: "Акча кантип өзгөргөнү жана бүгүнкү күндө кандай эсептешүүлөр колдонулаары тууралуу кызыктуу фактылар.",
+        footerText: "7-класстын окуучулары үчүн финансылык сабаттуулук боюнча билим берүү долбоору"
+      },
+      ru: {
+        pageTitle: "Финансовая грамотность для 7 класса",
+        heroTitle: "Умные деньги: гид для 7 класса",
+        heroSub: "Короткие видеоуроки о том, как планировать карманные расходы, понимать финансовые термины и защищать свои средства",
+        navPlan: "Планирование и бюджет",
+        navTerms: "Термины и факты",
+        sec1: "Часть 1. Планирование расходов и личный бюджет",
+        sec2: "Часть 2. Важные финансовые термины и факты",
+        b1: "Планирование",
+        t1: "1. Как превратить мечту в цель с помощью финансового плана",
+        d1: "Разбираем, как посчитать стоимость большой покупки и спланировать её без лишних трат.",
+        b2: "Бюджет",
+        t2: "2. Как устроен семейный и личный бюджет",
+        d2: "Из чего складываются общие расходы семьи и как вести учёт своих карманных денег.",
+        b3: "Привычки",
+        t3: "3. Что такое «эффект латте» и куда исчезают мелочи",
+        d3: "Почему ежедневные мелкие покупки (снеки, напитки, подписки) незаметно съедают весь бюджет.",
+        b4: "Осознанность",
+        t4: "4. Нужное или импульсивное: как не купить лишнего",
+        d4: "Простые правила перед покупкой, которые помогают отличить реальную потребность от рекламы.",
+        b5: "Запас",
+        t5: "5. Зачем нужна финансовая подушка безопасности",
+        d5: "Почему важно откладывать часть подаренных или карманных денег на непредвиденные случаи.",
+        b6: "Термин",
+        t6: "6. Что такое инфляция простыми словами",
+        d6: "Почему цены со временем растут и как меняется покупательная способность одной и той же суммы.",
+        b7: "Термин",
+        t7: "7. Как работают банки и откуда берутся безналичные деньги",
+        d7: "Базовая информация о том, как устроена банковская карта и платежи по QR-коду.",
+        b8: "Термин",
+        t8: "8. Что такое кэшбэк и программы лояльности",
+        d8: "Как магазины и банки возвращают часть потраченных денег и на что обращать внимание в правилах.",
+        b9: "Безопасность",
+        t9: "9. Как защитить свои данные и деньги в интернете",
+        d9: "Главные правила цифровой гигиены: пароли, фишинговые ссылки и безопасность при оплате в играх.",
+        b10: "Факты",
+        t10: "10. История денег: от ракушек до цифрового рубля",
+        d10: "Увлекательные факты о том, как менялись деньги и какими расчётами мы пользуемся сегодня.",
+        footerText: "Образовательный проект по финансовой грамотности для учащихся 7 класса"
+      },
+      en: {
+        pageTitle: "Financial Literacy for Grade 7",
+        heroTitle: "Smart Money: Grade 7 Guide",
+        heroSub: "Short video lessons on how to plan pocket expenses, understand financial terms, and keep your money safe",
+        navPlan: "Planning & Budget",
+        navTerms: "Terms & Facts",
+        sec1: "Part 1. Expense Planning and Personal Budget",
+        sec2: "Part 2. Key Financial Terms and Facts",
+        b1: "Planning",
+        t1: "1. Turning a Dream into a Goal with a Financial Plan",
+        d1: "Learn how to calculate the cost of a big purchase and plan for it without extra spending.",
+        b2: "Budget",
+        t2: "2. How Family and Personal Budgets Work",
+        d2: "Explore what makes up household expenses and how to track your own pocket money.",
+        b3: "Habits",
+        t3: "3. What is the 'Latte Factor' and Where Small Change Goes",
+        d3: "Why everyday small purchases (snacks, drinks, subscriptions) quietly drain your budget.",
+        b4: "Mindfulness",
+        t4: "4. Need vs. Impulse: How to Avoid Buying Extra Things",
+        d4: "Simple rules before shopping that help tell real needs apart from advertising.",
+        b5: "Savings",
+        t5: "5. Why You Need a Financial Safety Cushion",
+        d5: "Why it is important to set aside part of gifted or pocket money for unexpected situations.",
+        b6: "Term",
+        t6: "6. What is Inflation in Simple Words",
+        d6: "Why prices rise over time and how the purchasing power of the same amount changes.",
+        b7: "Term",
+        t7: "7. How Banks Work and Where Cashless Money Comes From",
+        d7: "Basic facts about how bank cards and QR-code payments operate.",
+        b8: "Term",
+        t8: "8. What Are Cashback and Loyalty Programs",
+        d8: "How stores and banks return part of the money spent and what rules to watch out for.",
+        b9: "Safety",
+        t9: "9. How to Protect Your Data and Money Online",
+        d9: "Main rules of digital hygiene: passwords, phishing links, and safe payments in games.",
+        b10: "Facts",
+        t10: "10. History of Money: From Shells to Digital Currency",
+        d10: "Interesting facts about how money evolved and what payment methods we use today.",
+        footerText: "Educational Financial Literacy Project for Grade 7 Students"
+      }
+    };
+
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      document.documentElement.lang = lang;
+      document.title = translations[lang].pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          setLanguage(this.getAttribute('data-lang'));
+        });
+      });
     });
   </script>
 
